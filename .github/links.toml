@@ -2,7 +2,8 @@
 exclude_path = [
   '^(_site|node_modules|vendor)/',
   '^README\.md$',
-  '^_pages/(404|blog)\.md$',
+  '^_pages/404\.md$',
+  '^_archive/travel-blog/',
   '^_posts/(2018-12-22-distill|2023-04-24-videos)\.md$',
 ]
 max_retries = 2

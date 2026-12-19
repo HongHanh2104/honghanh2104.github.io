@@ -35,6 +35,24 @@
           <span>{{ entry.abbr | escape }}</span>
         </abbr>
         {% if venue.url %}</a>{% endif %}
+        {% if page.url == '/publications/' and venue.source %}
+          {% if venue.icore %}
+            {% capture metric %}ICORE {{ venue.icore }}{% endcapture %}
+            {% capture description %}ICORE {{ site.data.venues.metrics.icore }} conference rank {{ venue.icore }}{% endcapture %}
+          {% else %}
+            {% capture metric %}JIF {{ venue.jif }}{% endcapture %}
+            {% capture description %}{{ site.data.venues.metrics.jif }} Journal Impact Factor {{ venue.jif }}{% endcapture %}
+          {% endif %}
+          <a
+            class="venue-metric"
+            href="{{ venue.source | escape }}"
+            title="{{ description }}"
+            aria-label="{{ metric }} for {{ entry.abbr | escape }}, view source"
+          >
+            {{ metric }}
+            <span aria-hidden="true">↗</span>
+          </a>
+        {% endif %}
       {% endif %}
       {% if entry.preview %}
         {% if entry.preview contains '://' %}

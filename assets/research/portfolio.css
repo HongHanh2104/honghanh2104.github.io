@@ -323,6 +323,35 @@ a.more-link {
 [data-tone="plum"] .publications {
   --venue-bg: #923365;
 }
+.venue-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 14px 0 0;
+  color: var(--rp-muted);
+  font: 450 13px/1.5 var(--rp-sans);
+}
+.venue-key strong {
+  color: var(--rp-ink);
+  margin-right: 3px;
+}
+.publications .abbr .venue-metric {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: 28px;
+  margin: 4px auto 0;
+  border: 0;
+  color: var(--rp-accent);
+  font: 600 13px/1.4 var(--rp-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.publications .abbr .venue-metric:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .publications .abbr {
   flex: 0 0 180px;
   max-width: 180px;
@@ -416,6 +445,15 @@ a.more-link {
   .publications .abbr + div {
     flex: 0 0 100%;
     max-width: 100%;
+  }
+  .publications .abbr {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .publications .abbr .venue-metric {
+    margin: 0;
   }
   .publications .abbr .venue-link {
     width: fit-content;

@@ -1,37 +1,65 @@
 # Marks live in assets/research/venues. Workshops use the host conference mark.
+# Only main conferences and journals with a verified source receive a metric.
+metrics:
+  icore: 2026
+  jif: 2025
 "ICLR":
+  icore: "A*"
+  source: https://portal.core.edu.au/conf-ranks/2273/
   logo: iclr.svg
   url: https://iclr.cc/
 "ICML":
+  icore: "A*"
+  source: https://portal.core.edu.au/conf-ranks/1121/
   logo: icml.svg
   url: https://icml.cc/
 "AAAI":
+  icore: "A*"
+  source: https://portal.core.edu.au/conf-ranks/1629/
   logo: aaai.png
   url: https://aaai.org/conference/aaai/aaai-26/
 "IJCAI":
+  icore: "A*"
+  source: https://portal.core.edu.au/conf-ranks/1313/
   logo: ijcai.svg
   url: https://www.ijcai.org/
 "ECAI":
+  icore: "A"
+  source: https://portal.core.edu.au/conf-ranks/473/
   logo: ecai.png
   url: https://ecai2025.org/
 "IJCNN":
+  icore: "B"
+  source: https://portal.core.edu.au/conf-ranks/685/
   logo: ieee.svg
   url: https://www.ijcnn.org/
 "TrustCom":
+  icore: "B"
+  source: https://portal.core.edu.au/conf-ranks/790/
   logo: ieee.svg
   url: https://ieeexplore.ieee.org/xpl/conhome/1800729/all-proceedings
 "ACM CSUR":
+  jif: "30.4"
+  source: https://dizin.docent.com.tr/en/dergiler/03600300
   logo: acm.svg
   url: https://dl.acm.org/journal/csur
 "ACM MM":
+  icore: "A*"
+  source: https://portal.core.edu.au/conf-ranks/37/
   logo: acm.svg
 "AIR":
+  jif: "18.8"
+  source: https://link.springer.com/journal/10462
   logo: springer.svg
   url: https://link.springer.com/journal/10462
 "FSI:DI":
+  jif: "3.1"
+  source: https://dizin.docent.com.tr/en/dergiler/26662817
   logo: elsevier.svg
   url: https://www.sciencedirect.com/journal/forensic-science-international-digital-investigation
 "Pattern Recognition":
+  jif: "9.1"
+  source: https://dizin.docent.com.tr/en/dergiler/00313203
   logo: elsevier.svg
   url: https://www.journals.elsevier.com/pattern-recognition
 "ICDF2C":

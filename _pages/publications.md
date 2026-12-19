@@ -15,6 +15,11 @@ nav_order: 0
   {% include bib_search.liquid %}
 </div>
 
+<p class="venue-key">
+  <span><strong>ICORE</strong> {{ site.data.venues.metrics.icore }} conference rank</span>
+  <span><strong>JIF</strong> {{ site.data.venues.metrics.jif }} Journal Impact Factor</span>
+</p>
+
 <div class="publications">
 
 {% bibliography %}
