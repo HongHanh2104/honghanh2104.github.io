@@ -208,21 +208,33 @@
       {% if entry.abstract %}
         <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
       {% endif %}
+      {% assign doi_url = entry.doi | prepend: 'https://doi.org/' %}
+      {% assign arxiv_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
       {% if entry.doi %}
-        <a href="https://doi.org/{{ entry.doi }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
+        <a href="{{ doi_url | escape }}" class="btn btn-sm z-depth-0" role="button">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+        <a href="{{ arxiv_url | escape }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
       {% endif %}
       {% if entry.bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
       {% if entry.html %}
-        {% if entry.html contains '://' %}
-          <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
-        {% else %}
-          <a href="{{ entry.html | prepend: '/assets/html/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
-        {% endif %}
+        {% assign record_url = entry.html | replace_first: 'http://', 'https://' %}
+        {% unless record_url == arxiv_url or record_url == doi_url or record_url == entry.website %}
+          {% assign record_label = 'Publication' %}
+          {% if record_url contains '://' %}
+            {% assign host = record_url | split: '/' | slice: 2 | first | downcase | remove_first: 'www.' %}
+            {% if host == 'underline.io' and record_url contains '/poster/' and entry.abbr %}
+              {% assign record_label = entry.abbr | append: ' poster' %}
+            {% else %}
+              {% assign record_label = site.data.publication_sites[host] | default: record_label %}
+            {% endif %}
+          {% else %}
+            {% assign record_url = record_url | prepend: '/assets/html/' | relative_url %}
+          {% endif %}
+          <a href="{{ record_url | escape }}" class="btn btn-sm z-depth-0" role="button">{{ record_label }}</a>
+        {% endunless %}
       {% endif %}
       {% if entry.pdf %}
         {% if entry.pdf contains '://' %}

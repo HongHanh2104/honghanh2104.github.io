@@ -1,0 +1,13 @@
+# Publication records use the host name as the lookup key. Project links use Website.
+arxiv.org: arXiv
+icml.cc: ICML.cc
+openreview.net: OpenReview
+ieeexplore.ieee.org: IEEE Xplore
+ijcai.org: IJCAI
+ojs.aaai.org: AAAI
+dl.acm.org: ACM Digital Library
+link.springer.com: Springer
+sciencedirect.com: ScienceDirect
+ebooks.iospress.nl: IOS Press
+techrxiv.org: TechRxiv
+doi.org: DOI
