@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_bibliography/*.bib"
       - "**.html"
       - "**.js"
       - "**.liquid"
@@ -27,6 +28,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_bibliography/*.bib"
       - "**.html"
       - "**.js"
       - "**.liquid"
@@ -63,6 +65,10 @@ jobs:
               ;;
             *) echo "::error::UCD returned HTTP $status"; exit 1 ;;
           esac
+      - name: Collect project websites from the bibliography
+        run: |
+          sed -En 's/^[[:space:]]*website[[:space:]]*=[[:space:]]*[{"](https?:\/\/[^}"]+)[}"].*/\1/p' _bibliography/*.bib > "$RUNNER_TEMP/project-websites.txt"
+          test -s "$RUNNER_TEMP/project-websites.txt"
       - name: Check source links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
@@ -71,4 +77,4 @@ jobs:
           failIfEmpty: true
           args: >-
             --config .github/links.toml --root-dir "${{ github.workspace }}"
-            --no-progress './**/*.md' './**/*.html'
+            --no-progress './**/*.md' './**/*.html' "${{ runner.temp }}/project-websites.txt"
