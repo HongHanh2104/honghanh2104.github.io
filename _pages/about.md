@@ -15,7 +15,7 @@ featured:
     name: SILO
     title: Subspace-Preserving Spectral Injection for Generalizable Audio Deepfake Detection
     print: silo
-    topic: Audio Forensics
+    topic: Audio Deepfake Detection
     tone: green
     destination: https://gmd-ai.com/publications/2027-silo/
     year: "2027"
@@ -31,14 +31,14 @@ featured:
     summary: In-Trajectory Content Binding for Forgery-Resistant Diffusion Watermarking
   - key: nguyen2026beyond
     name: TriDetect
-    topic: Image forensics
+    topic: AI-Generated Image Detection
     print: face
     tone: blue
     summary: Can a detector recognize images from a generator it has never seen?
     destination: https://gmd-ai.com/publications/2026-tridetect/
   - key: nguyenle2026afss
     name: AFSS
-    topic: Audio forensics
+    topic: Audio Deepfake Detection
     print: waves
     tone: green
     summary: What happens when real and synthetic recordings share the same voice and words?
