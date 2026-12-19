@@ -7,6 +7,8 @@ exclude_path = [
 ]
 max_retries = 2
 timeout = 25
+# The workflow checks this exact homepage separately with a registry fallback on 403.
+exclude = ['^https://www\.ucd\.ie/$']
 
 # These publisher pages block automatic requests. Verify the DOI or ISSN
 # against its registry, keeping the original links for human readers.

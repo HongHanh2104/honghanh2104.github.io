@@ -50,6 +50,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify the UCD homepage
+        run: |
+          homepage=https://www.ucd.ie/
+          status=$(curl -sSL --max-time 25 --retry 2 -o /dev/null -w '%{http_code}' "$homepage")
+          case "$status" in
+            2??) ;;
+            403)
+              echo "::notice::UCD blocked automated requests. Checking its registered website with ROR."
+              curl -fsSL --max-time 25 --retry 2 https://api.ror.org/v2/organizations/05m7pjf47 |
+                jq -e --arg url "$homepage" 'any(.links[]; .type == "website" and ((.value | rtrimstr("/")) + "/") == $url)'
+              ;;
+            *) echo "::error::UCD returned HTTP $status"; exit 1 ;;
+          esac
       - name: Check source links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
