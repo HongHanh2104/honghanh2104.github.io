@@ -18,7 +18,6 @@ featured:
     topic: Audio Forensics
     tone: green
     destination: https://gmd-ai.com/publications/2027-silo/
-    credit: ""
     year: "2027"
     summary: Subspace-Preserving Spectral Injection for Generalizable Audio Deepfake Detection
   - key: nguyenle2027trajbind
@@ -28,13 +27,12 @@ featured:
     topic: Image Provenance
     tone: blue
     destination: https://gmd-ai.com/publications/2027-trajbind/
-    credit: "Co-first authors: Hong-Hanh Nguyen-Le and Van-Tuan Tran."
     year: "2027"
     summary: In-Trajectory Content Binding for Forgery-Resistant Diffusion Watermarking
   - key: nguyen2026beyond
     name: TriDetect
     topic: Image forensics
-    print: butterfly
+    print: face
     tone: blue
     summary: Can a detector recognize images from a generator it has never seen?
     destination: https://gmd-ai.com/publications/2026-tridetect/

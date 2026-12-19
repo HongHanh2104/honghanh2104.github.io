@@ -8,7 +8,8 @@ module FeaturedPaper
     entry = library[key] or raise "Unknown featured paper #{key}"
     {
       'title' => entry.title.to_s,
-      'authors' => entry.author.map { |a| [a.first, a.last].compact.join(' ') }.join(', '),
+      'authors' => entry.author.map { |a| [a.first, a.last].compact.join(' ') },
+      'cofirst' => entry[:cofirst].to_s.to_i,
       'venue' => entry.abbr.to_s,
       'year' => entry.year.to_s,
       'url' => entry[:html].to_s
