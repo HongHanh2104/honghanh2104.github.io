@@ -1,9 +1,7 @@
 <header class="portfolio-header">
   <nav id="navbar" aria-label="Main navigation">
     <a href="{{ '/' | relative_url }}" aria-label="{{ site.first_name }} {{ site.last_name }} home" class="signature">
-      <svg viewBox="0 0 44 44" aria-hidden="true">
-        {% for i in (0..6) %}<ellipse cx="22" cy="22" rx="20" ry="8" transform="rotate({{ i | times: 26 }} 22 22)"/>{% endfor %}
-      </svg>
+      <img src="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache }}" width="32" height="32" alt="">
       {{ site.first_name }}
     </a>
     <div class="site-links" id="navbarNav">

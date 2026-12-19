@@ -1,4 +1,4 @@
-# Publication records use the host name as the lookup key. Project links use Website.
+# Publication records use the host name as the lookup key. Project websites use the separate website field.
 arxiv.org: arXiv
 icml.cc: ICML.cc
 openreview.net: OpenReview

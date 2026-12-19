@@ -8,8 +8,8 @@ profile:
   university_url: https://www.ucd.ie/
   role: PhD researcher
   intro: I study how to detect AI-generated images and speech. I also design watermarks for diffusion models to help trace the origins of generated images.
-  interests: My goal is to build practical tools that help researchers, auditors, and policymakers assess and manage risks from generative AI and large language models.
-  contribution: I aim to help people trace how AI agents reach a decision together, spot manipulation, and check whether the outcome matches their goals.
+  interests: I want to build practical tools that help researchers, auditors, and policymakers assess and manage risks from generative AI and large language models.
+  contribution: My vision is to help people trace how AI agents reach a decision together, spot manipulation, and check whether the outcome matches their goals.
 featured:
   - key: nguyenle2027silo
     name: SILO

@@ -113,13 +113,14 @@ body:not(.profile-home) #main-content {
   white-space: nowrap;
   padding-top: 4px;
 }
-.signature svg {
-  width: 35px;
-  height: 35px;
+.signature img {
+  width: 32px;
+  height: auto;
   margin-top: -4px;
-  fill: none;
-  stroke: var(--rp-accent);
-  stroke-width: 1.4;
+  color-scheme: light;
+}
+html[data-theme="dark"] .signature img {
+  color-scheme: dark;
 }
 .site-links {
   gap: clamp(14px, 2vw, 32px);
@@ -426,7 +427,16 @@ a.more-link {
     gap: 7px;
   }
 }
-.publications .links a.btn {
+.publications .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.publications ol.bibliography li .links :is(a, button).btn {
+  margin: 0;
+  font: 500 13px/1.4 var(--rp-sans);
+  background: transparent;
   color: var(--rp-ink);
   border: 1px solid var(--rp-rule);
   border-radius: 6px;
@@ -434,7 +444,29 @@ a.more-link {
   padding: 6px 11px;
   text-transform: none;
 }
-.publications .links a.btn:hover {
+.publications ol.bibliography li .links a.btn.project-site {
+  border-color: var(--rp-accent);
+  color: var(--rp-accent);
+}
+.publications .links .copy-doi:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 7.3em;
+}
+.publications .links .doi-url {
+  width: min(100%, 23rem);
+  min-width: 0;
+  color: var(--rp-ink);
+  background: var(--rp-paper);
+  border: 1px solid var(--rp-accent);
+  border-radius: 6px;
+  font: inherit;
+  padding: 5px 8px;
+}
+.publications ol.bibliography li .links :is(a, button).btn:is(:hover, :focus-visible) {
+  border-color: var(--rp-accent);
   color: var(--rp-paper);
   background: var(--rp-accent);
 }
@@ -535,8 +567,8 @@ body .teaching-table {
     font-size: 21px;
     gap: 5px;
   }
-  .signature svg {
-    width: 29px;
+  .signature img {
+    width: 28px;
   }
   .identity {
     display: block;
