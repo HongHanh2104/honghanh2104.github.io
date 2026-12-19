@@ -465,6 +465,21 @@ a.more-link {
     gap: 7px;
   }
 }
+.publication-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 9px 0 12px;
+}
+.publication-keywords [role="listitem"] {
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: var(--rp-accent);
+  background: color-mix(in srgb, var(--rp-accent) 8%, var(--rp-paper));
+  font: 500 12px/1.35 var(--rp-sans);
+  overflow-wrap: anywhere;
+}
 .publications .links {
   display: flex;
   flex-wrap: wrap;

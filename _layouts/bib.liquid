@@ -216,6 +216,15 @@
       {{ entry.note | strip }}
     </div>
 
+    {% if page.url == '/publications/' and entry.keywords != blank %}
+      {% assign keywords = entry.keywords | split: ',' %}
+      <div class="publication-keywords" role="list" aria-label="Keywords">
+        {% for keyword in keywords %}
+          <span role="listitem">{{ keyword | strip | escape }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
     <!-- Links/Buttons -->
     <div class="links">
       {% if entry.award %}
