@@ -1,6 +1,11 @@
 ---
 ---
-<div class="row"{% if entry.selected == 'true' %} data-selected{% endif %}>
+<div
+  class="row"
+  {% if entry.selected == 'true' %}
+    data-selected
+  {% endif %}
+>
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
@@ -18,7 +23,14 @@
         {% if venue.url %}<a class="venue-link" href="{{ venue.url | escape }}">{% endif %}
         <abbr class="venue-badge">
           {% if mark %}
-            <img class="venue-logo" data-mark="{{ mark | split: '.' | first }}" src="{{ mark | prepend: '/assets/research/venues/' | relative_url }}" width="22" height="22" alt="">
+            <img
+              class="venue-logo"
+              data-mark="{{ mark | split: '.' | first }}"
+              src="{{ mark | prepend: '/assets/research/venues/' | relative_url }}"
+              width="22"
+              height="22"
+              alt=""
+            >
           {% endif %}
           <span>{{ entry.abbr | escape }}</span>
         </abbr>
@@ -354,7 +366,7 @@
       <div class="bibtex hidden">
         {% highlight bibtex %}
         {{- entry.bibtex | hideCustomBibtex -}}
-        {% endhighlight %}
+      {% endhighlight %}
       </div>
     {% endif %}
 

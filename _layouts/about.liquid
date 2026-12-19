@@ -4,21 +4,45 @@ layout: default
 {% assign contacts = site %}
 <section class="identity" aria-labelledby="name">
   <div>
-    <p class="rp-label">{{ page.profile.role }} at <a href="{{ page.profile.university_url }}">{{ page.profile.institution }}</a></p>
-    <h1 id="name">{{ site.first_name }} {{ site.last_name }}</h1>
+    <p class="rp-label">
+      {{ page.profile.role }} at <a href="{{ page.profile.university_url }}">{{ page.profile.institution }}</a>
+    </p>
+    <h1 id="name">
+      {{ site.first_name }}
+      {{ site.last_name }}
+    </h1>
     <p class="intro">{{ page.profile.intro }}</p>
-    {% if page.profile.interests %}<p class="interests">{{ page.profile.interests }}</p>{% endif %}
-    <p class="lab-mission">{{ page.profile.contribution }} Find out more <a href="https://gmd-ai.com/mission/" aria-label="Find out more about GMD-AI’s mission here">here</a>.</p>
+    {% if page.profile.interests %}
+      <p class="interests">{{ page.profile.interests }}</p>
+    {% endif %}
+    <p class="lab-mission">
+      {{ page.profile.contribution }} Find out more
+      <a href="https://gmd-ai.com/mission/" aria-label="Find out more about GMD-AI’s mission here">here</a>.
+    </p>
     <div class="profile-links">
-      <a href="mailto:{{ contacts.email | encode_email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>Email</a>
+      <a href="mailto:{{ contacts.email | encode_email }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/>
+        </svg>
+        Email</a
+      >
       <a href="https://scholar.google.com/citations?user={{ contacts.scholar_userid }}">Google Scholar</a>
       <a href="https://github.com/{{ contacts.github_username }}">GitHub</a>
-      {% if contacts.linkedin_username %}<a href="https://www.linkedin.com/in/{{ contacts.linkedin_username }}/">LinkedIn</a>{% endif %}
-      {% if contacts.x_username %}<a href="https://x.com/{{ contacts.x_username }}">X</a>{% endif %}
+      {% if contacts.linkedin_username -%}
+        <a href="https://www.linkedin.com/in/{{ contacts.linkedin_username }}/">LinkedIn</a>
+      {%- endif %}
+      {% if contacts.x_username -%}
+        <a href="https://x.com/{{ contacts.x_username }}">X</a>
+      {%- endif %}
       <a href="https://gmd-ai.com/">GMD-AI</a>
     </div>
   </div>
-  <img class="portrait" alt="{{ site.first_name }} {{ site.last_name }}" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" fetchpriority="high">
+  <img
+    class="portrait"
+    alt="{{ site.first_name }} {{ site.last_name }}"
+    src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}"
+    fetchpriority="high"
+  >
 </section>
 
 <section class="highlights" aria-labelledby="research">
@@ -42,8 +66,13 @@ layout: default
           <h3 class="rp-title{% if item.name.size > 16 %} long-title{% endif %}">{{ item.name }}</h3>
           <p class="rp-summary">{{ item.summary }}</p>
           <p class="rp-credit">{{ paper.authors | escape }}</p>
-          {% if item.credit and item.credit != "" %}<p class="rp-credit">{{ item.credit | escape }}</p>{% endif %}
-          <p class="venue">{{ paper.venue }} {{ paper.year }}</p>
+          {% if item.credit and item.credit != '' %}
+            <p class="rp-credit">{{ item.credit | escape }}</p>
+          {% endif %}
+          <p class="venue">
+            {{ paper.venue }}
+            {{ paper.year }}
+          </p>
         </div>
       </a>
     {% endfor %}
@@ -79,6 +108,11 @@ layout: default
 </section>
 <section class="profile-row">
   <h2><a href="{{ '/teaching/' | relative_url }}">Teaching</a></h2>
-  <div><p>At UCD’s School of Computer Science, I support five modules covering AI, digital forensics, financial investigation and MSc research. I’ve supervised one PhD student, six MSc students and six undergraduates.</p>
-  <a class="more-link" href="{{ '/teaching/' | relative_url }}">Teaching and supervision →</a></div>
+  <div>
+    <p>
+      At UCD’s School of Computer Science, I support five modules covering AI, digital forensics, financial investigation and MSc research. I’ve
+      supervised one PhD student, six MSc students and six undergraduates.
+    </p>
+    <a class="more-link" href="{{ '/teaching/' | relative_url }}">Teaching and supervision →</a>
+  </div>
 </section>

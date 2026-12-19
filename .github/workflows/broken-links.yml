@@ -12,6 +12,8 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
+      - "**.yaml"
+      - ".github/links.toml"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
       - "!.github/workflows/deploy-image.yml"
@@ -30,6 +32,8 @@ on:
       - "**.liquid"
       - "**/*.md"
       - "**.yml"
+      - "**.yaml"
+      - ".github/links.toml"
       - "!.github/workflows/axe.yml"
       - "!.github/workflows/deploy-docker-tag.yml"
       - "!.github/workflows/deploy-image.yml"
@@ -38,15 +42,20 @@ on:
       - "!.github/workflows/prettier.yml"
       - "!lighthouse_results/**"
 
+permissions:
+  contents: read
+
 jobs:
   link-checker:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v1.9.0
+      - name: Check source links
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
+          lycheeVersion: v0.24.2
           fail: true
-          # removed md files that include liquid tags
-          args: --user-agent 'curl/7.54' --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/2018-12-22-distill.md --exclude-path _posts/2023-04-24-videos.md --verbose --no-progress './**/*.md' './**/*.html'
+          failIfEmpty: true
+          args: >-
+            --config .github/links.toml --root-dir "${{ github.workspace }}"
+            --no-progress './**/*.md' './**/*.html'

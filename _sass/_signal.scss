@@ -9,7 +9,8 @@ html {
 }
 
 body {
-  background: radial-gradient(1200px 700px at 100% -10%, var(--wash-a), transparent 55%),
+  background:
+    radial-gradient(1200px 700px at 100% -10%, var(--wash-a), transparent 55%),
     radial-gradient(900px 600px at -10% 20%, var(--wash-b), transparent 50%), var(--global-bg-color);
   background-attachment: fixed;
 }
@@ -50,8 +51,9 @@ summary:focus-visible {
 .signal-grid {
   position: absolute;
   inset: -2px;
-  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px), radial-gradient(circle, var(--signal-rose) 1.1px, transparent 1.25px);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(circle, var(--signal-rose) 1.1px, transparent 1.25px);
   background-size:
     56px 56px,
     56px 56px,

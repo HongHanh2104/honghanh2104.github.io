@@ -10,13 +10,13 @@
   update(false);
   narrow.addEventListener("change", () => update(false));
   button.addEventListener("click", () => update(links.hidden));
-  document.addEventListener("keydown", event => {
+  document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !links.hidden && narrow.matches) {
       update(false);
       button.focus();
     }
   });
-  document.addEventListener("click", event => {
+  document.addEventListener("click", (event) => {
     if (!button.contains(event.target) && narrow.matches) update(false);
   });
 })();

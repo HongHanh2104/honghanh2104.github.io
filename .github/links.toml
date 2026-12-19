@@ -1,0 +1,18 @@
+# Check repository links here. Liquid-generated paths are also checked in the built site.
+exclude_path = [
+  '^(_site|node_modules|vendor)/',
+  '^README\.md$',
+  '^_pages/(404|blog)\.md$',
+  '^_posts/(2018-12-22-distill|2023-04-24-videos)\.md$',
+]
+max_retries = 2
+timeout = 25
+
+# These publisher pages block automatic requests. Verify the DOI or ISSN
+# against its registry, keeping the original links for human readers.
+remap = [
+  '^https://doi\.org/(10\.1145/.+)$ https://api.crossref.org/works/$1',
+  '^https://doi\.org/(10\.13140/.+)$ https://api.datacite.org/dois/$1',
+  '^https://dl\.acm\.org/journal/csur$ https://api.crossref.org/journals/0360-0300',
+  '^https://www\.sciencedirect\.com/journal/forensic-science-international-digital-investigation$ https://api.crossref.org/journals/2666-2817',
+]

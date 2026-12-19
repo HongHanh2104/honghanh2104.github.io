@@ -7,25 +7,47 @@
       {{ site.first_name }}
     </a>
     <div class="site-links" id="navbarNav">
-      <a href="{{ '/' | relative_url }}" {% if page.permalink == '/' %}aria-current="page"{% endif %}>About</a>
+      <a
+        href="{{ '/' | relative_url }}"
+        {% if page.permalink == '/' %}
+          aria-current="page"
+        {% endif %}
+        >About</a
+      >
       {% assign pages = site.pages | sort: 'nav_order' %}
       {% for p in pages %}
         {% if p.nav and p.autogen == null %}
           {% assign path = p.permalink | remove: 'index.html' %}
-          <a href="{{ path | relative_url }}" {% if page.url contains path %}aria-current="page"{% endif %}>{{ p.title }}</a>
+          <a
+            href="{{ path | relative_url }}"
+            {% if page.url contains path %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- p.title -}}
+          </a>
         {% endif %}
       {% endfor %}
     </div>
     <div class="utilities">
       {% if site.search_enabled %}
-        <button id="search-toggle" type="button" title="Search (⌘ K)" aria-label="Search" onclick="openSearchModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/></svg></button>
+        <button id="search-toggle" type="button" title="Search (⌘ K)" aria-label="Search" onclick="openSearchModal()">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/>
+          </svg>
+        </button>
       {% endif %}
       {% if site.enable_darkmode %}
         <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
-          <i class="ti ti-sun-moon" id="light-toggle-system"></i><i class="ti ti-moon-filled" id="light-toggle-dark"></i><i class="ti ti-sun-filled" id="light-toggle-light"></i>
+          <i class="ti ti-sun-moon" id="light-toggle-system"></i><i class="ti ti-moon-filled" id="light-toggle-dark"></i
+          ><i class="ti ti-sun-filled" id="light-toggle-light"></i>
         </button>
       {% endif %}
-      <button class="menu-button" type="button" aria-label="Menu" aria-controls="navbarNav" aria-expanded="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg></button>
+      <button class="menu-button" type="button" aria-label="Menu" aria-controls="navbarNav" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 7h20M2 17h20"/>
+        </svg>
+      </button>
     </div>
   </nav>
   {% if site.enable_progressbar %}<progress id="progress" value="0" aria-label="Reading progress"></progress>{% endif %}
