@@ -15,7 +15,7 @@ featured:
     name: SILO
     title: Subspace-Preserving Spectral Injection for Generalizable Audio Deepfake Detection
     print: silo
-    topic: Audio Deepfake Detection
+    topic: AI-Generated Audio Detection
     tone: green
     destination: https://gmd-ai.com/publications/2027-silo/
     year: "2027"
@@ -38,7 +38,7 @@ featured:
     destination: https://gmd-ai.com/publications/2026-tridetect/
   - key: nguyenle2026afss
     name: AFSS
-    topic: Audio Deepfake Detection
+    topic: AI-Generated Audio Detection
     print: waves
     tone: green
     summary: What happens when real and synthetic recordings share the same voice and words?
