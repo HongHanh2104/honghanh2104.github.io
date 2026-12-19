@@ -1,100 +1,84 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+{% assign contacts = site %}
+<section class="identity" aria-labelledby="name">
+  <div>
+    <p class="rp-label">{{ page.profile.role }} at <a href="{{ page.profile.university_url }}">{{ page.profile.institution }}</a></p>
+    <h1 id="name">{{ site.first_name }} {{ site.last_name }}</h1>
+    <p class="intro">{{ page.profile.intro }}</p>
+    {% if page.profile.interests %}<p class="interests">{{ page.profile.interests }}</p>{% endif %}
+    <p class="lab-mission">{{ page.profile.contribution }} Find out more <a href="https://gmd-ai.com/mission/" aria-label="Find out more about GMD-AI’s mission here">here</a>.</p>
+    <div class="profile-links">
+      <a href="mailto:{{ contacts.email | encode_email }}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg>Email</a>
+      <a href="https://scholar.google.com/citations?user={{ contacts.scholar_userid }}">Google Scholar</a>
+      <a href="https://github.com/{{ contacts.github_username }}">GitHub</a>
+      {% if contacts.linkedin_username %}<a href="https://www.linkedin.com/in/{{ contacts.linkedin_username }}/">LinkedIn</a>{% endif %}
+      {% if contacts.x_username %}<a href="https://x.com/{{ contacts.x_username }}">X</a>{% endif %}
+      <a href="https://gmd-ai.com/">GMD-AI</a>
+    </div>
+  </div>
+  <img class="portrait" alt="{{ site.first_name }} {{ site.last_name }}" src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" fetchpriority="high">
+</section>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    <div class="clearfix">{{ content }}</div>
-
-    <section class="teaching-highlight" aria-labelledby="teaching-highlight-title">
-      <p class="teaching-highlight-kicker">Teaching</p>
-      <p id="teaching-highlight-title" class="teaching-highlight-title">Supervision and teaching at UCD</p>
-      <p class="teaching-highlight-pitch">
-        Teaching Assistant at University College Dublin's School of Computer Science, supporting graduate and undergraduate courses and supervising
-        research projects. Graduate modules are Data and Database Forensics, Financial Investigation Techniques, AI Investigation, and the MSc
-        research project. The undergraduate module is Introduction to AI.
-      </p>
-      <ul class="teaching-highlight-stats">
-        <li><span>1</span> PhD student</li>
-        <li><span>6</span> MSc students</li>
-        <li><span>6</span> undergraduates</li>
-        <li><span>5</span> modules</li>
-      </ul>
-      <a class="teaching-highlight-cta" href="{{ '/teaching/' | relative_url }}">
-        View teaching and supervision
-        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+<section class="highlights" aria-labelledby="research">
+  <div class="rp-head">
+    <h2 id="research"><a href="{{ '/publications/' | relative_url }}">New Research</a></h2>
+    <div data-views role="group" aria-label="Research layout" hidden>
+      <button data-view="grid" aria-label="Grid view" title="Grid view"></button>
+      <button data-view="list" aria-label="List view" title="List view"></button>
+    </div>
+  </div>
+  <div class="rp-grid">
+    {% for item in page.featured %}
+      {% assign paper = item.key | featured_paper %}
+      <a class="rp-entry" data-tone="{{ item.tone }}" href="{{ item.destination | default: paper.url }}" title="{{ paper.title | escape }}">
+        <div class="rp-print" aria-hidden="true">
+          <img src="{{ '/assets/research/' | relative_url }}{{ item.print }}.webp" alt="" width="960" height="720">
+          <canvas data-print="{{ item.print }}" width="960" height="720"></canvas>
+        </div>
+        <div>
+          <span class="rp-label">{{ item.topic }}</span>
+          <h3 class="rp-title{% if item.name.size > 16 %} long-title{% endif %}">{{ item.name }}</h3>
+          <p class="rp-summary">{{ item.summary }}</p>
+          <p class="rp-credit">{{ paper.authors | escape }}</p>
+          {% if item.credit and item.credit != "" %}<p class="rp-credit">{{ item.credit | escape }}</p>{% endif %}
+          <p class="venue">{{ paper.venue }} {{ paper.year }}</p>
+        </div>
       </a>
-    </section>
+    {% endfor %}
+  </div>
+  <a class="more-link" href="{{ '/publications/' | relative_url }}">All publications →</a>
+</section>
 
-    <!-- News -->
-    {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+<section class="profile-row">
+  <h2><a href="{{ '/news/' | relative_url }}">News</a></h2>
+  <div>
+    {% assign recent = site.news | sort: 'date' | reverse %}
+    {% for item in recent limit: 4 %}
+      <div class="update">
+        <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d, %Y' }}</time>
+        <div>
+          {% if item.homepage_summary %}
+            {{ item.homepage_summary | markdownify }}
+          {% elsif item.inline %}
+            {{ item.content | remove: '🎉' | remove: '🏅' | remove: ':clap:' | remove: ':sparkles:' }}
+          {% else %}
+            <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endif %}
+        </div>
       </div>
-    {% endif %}
+    {% endfor %}
+    <a class="more-link" href="{{ '/news/' | relative_url }}">All news →</a>
+  </div>
+</section>
 
-    {% if site.newsletter.enabled and site.footer_fixed %}
-      {% include scripts/newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+<section class="profile-row" id="background">
+  <h2>Background</h2>
+  <div>{{ content }}</div>
+</section>
+<section class="profile-row">
+  <h2><a href="{{ '/teaching/' | relative_url }}">Teaching</a></h2>
+  <div><p>At UCD’s School of Computer Science, I support five modules covering AI, digital forensics, financial investigation and MSc research. I’ve supervised one PhD student, six MSc students and six undergraduates.</p>
+  <a class="more-link" href="{{ '/teaching/' | relative_url }}">Teaching and supervision →</a></div>
+</section>

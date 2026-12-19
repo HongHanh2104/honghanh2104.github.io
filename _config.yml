@@ -47,8 +47,8 @@ rss_icon: true
 # Layout
 # -----------------------------------------------------------------------------
 
-navbar_fixed: true
-footer_fixed: true
+navbar_fixed: false
+footer_fixed: false
 search_enabled: true
 socials_in_search: true
 bib_search: true
@@ -290,7 +290,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/libs/**/*", "assets/research/**", "assets/css/main.css", "assets/css/main.css.map"]
   uglifier_args:
     harmony: true
 
@@ -309,8 +309,8 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["euro", "asia", "vietnam", "ireland", "north-america"] # these tags will be displayed on the front page of your blog
-display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
+display_tags: ["north-america"]
+display_categories: []
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar

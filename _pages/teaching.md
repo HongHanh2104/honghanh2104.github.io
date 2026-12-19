@@ -288,7 +288,7 @@ _styles: >
   Doctoral Students
 </div>
 
-<table class="supervision-table">
+<table tabindex="0" class="supervision-table">
   <thead>
     <tr>
       <th>Student</th>
@@ -316,7 +316,7 @@ _styles: >
   Master Students
 </div>
 
-<table class="supervision-table">
+<table tabindex="0" class="supervision-table">
   <thead>
     <tr>
       <th>Student</th>
@@ -329,7 +329,7 @@ _styles: >
   <tr>
       <td>
         <span class="student-name">Remond Bakker</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin &mdash; MSc FCCI</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin, MSc FCCI</div>
       </td>
       <td>
         <span class="thesis-title">Evaluating the Capabilities and Risks of Gemini Banana in Generating Synthetic Images</span>
@@ -340,7 +340,7 @@ _styles: >
     <tr>
       <td>
         <span class="student-name">Bernhard Kneip</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin &mdash; MSc FCCI</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin, MSc FCCI</div>
       </td>
       <td>
         <span class="thesis-title">Evaluating the Efficacy of Large Language Models for Forensic Triage of Web Server Logs</span>
@@ -358,7 +358,7 @@ _styles: >
     <tr>
       <td>
         <span class="student-name">Michael Rettinger</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin &mdash; MSc FCCI</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin, MSc FCCI</div>
       </td>
       <td>
         <span class="thesis-title">Comparative Analysis of Contemporary Deepfake Detection Tools</span>
@@ -376,7 +376,7 @@ _styles: >
     <tr>
       <td>
         <span class="student-name">Ben Beaumont</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin &mdash; MSc FCCI</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin, MSc FCCI</div>
       </td>
       <td>
         <span class="thesis-title">A Thin Blue Algorithm: Evaluating the Effectiveness of OSINT Tools in Verifying Tampered and Deepfake Imagery, and their Applicability to Law Enforcement Investigation</span>
@@ -394,7 +394,7 @@ _styles: >
     <tr>
       <td>
         <span class="student-name">Vince Noort</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin &mdash; MSc FCCI</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin, MSc FCCI</div>
       </td>
       <td>
         <span class="thesis-title">Improving Security in IoMT through Hierarchical Cyberattacks Classification</span>
@@ -412,7 +412,7 @@ _styles: >
     <tr>
       <td>
         <span class="student-name">Barbara de Vries</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin &mdash; MSc FCCI</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>University College Dublin, MSc FCCI</div>
       </td>
       <td><span class="thesis-title">Surfing the Digital Wave: Enhancing Fast-Paced Criminal Investigations through Network Traffic Analysis</span></td>
       <td class="year-col">2024</td>
@@ -427,7 +427,7 @@ _styles: >
   Undergraduate Students
 </div>
 
-<table class="supervision-table">
+<table tabindex="0" class="supervision-table">
   <thead>
     <tr>
       <th>Student</th>
@@ -440,7 +440,7 @@ _styles: >
     <tr>
       <td>
         <span class="student-name">Hai-Son Nguyen-Le</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science &mdash; Honours Class</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science, Honours Class</div>
       </td>
       <td>
         <span class="pub-tag">
@@ -455,7 +455,7 @@ _styles: >
       <td>
         <span class="student-name">Phuc-Khang Vo-Hang</span><br>
         <span class="student-name">Hoang C. Ta</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science &mdash; Honours Class</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science, Honours Class</div>
       </td>
       <td>
         <span class="pub-tag">
@@ -470,7 +470,7 @@ _styles: >
       <td>
         <span class="student-name">Tien-Dat Le</span><br>
         <span class="student-name">Tuan-Kiet Phan</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science &mdash; APCS Program</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science, APCS Program</div>
       </td>
       <td>
         <span class="pub-tag">
@@ -484,7 +484,7 @@ _styles: >
     <tr>
       <td>
         <span class="student-name">Hoa-Vien Nguyen-Hoang</span>
-        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science &mdash; Honours Class</div>
+        <div class="student-university"><i class="fa-solid fa-building-columns"></i>HCMC University of Science, Honours Class</div>
       </td>
       <td>
         <span class="pub-tag">

@@ -19,16 +19,10 @@
   })();
 </script>
 <style>
-  html {
-    background: #fbf6f8;
-    color-scheme: light;
-  }
-  html[data-theme='dark'] {
-    background: #141016;
-    color-scheme: dark;
-  }
+  html { background: #fcfcf9; color-scheme: light }
+  html[data-theme="dark"] { background: #171916; color-scheme: dark }
 </style>
-
+<link rel="preload" as="font" href="{{ '/assets/research/fonts/newsreader.woff2' | relative_url }}" type="font/woff2" crossorigin>
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 
@@ -54,12 +48,7 @@
 
 <!-- Fonts & Icons -->
 <link defer rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
-<link
-  defer
-  rel="stylesheet"
-  type="text/css"
-  href="{{ site.third_party_libraries.google_fonts.url.fonts }}"
->
+
 
 <!-- Code Syntax Highlighting -->
 <link
@@ -177,4 +166,12 @@
 
 {% if page.tikzjax %}
   <link defer rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
+{% endif %}
+
+<link rel="stylesheet" href="{{ '/assets/research/research.css' | relative_url | bust_file_cache }}">
+<link rel="stylesheet" href="{{ '/assets/research/portfolio.css' | relative_url | bust_file_cache }}">
+<script defer src="{{ '/assets/research/navigation.js' | relative_url | bust_file_cache }}"></script>
+{% if page.permalink == '/' %}
+  <script defer src="{{ '/assets/research/prints.js' | relative_url | bust_file_cache }}"></script>
+  <script defer src="{{ '/assets/research/research.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}

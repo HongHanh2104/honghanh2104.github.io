@@ -2,7 +2,7 @@
 layout: page
 title: Activities
 permalink: /activities/
-description: A growing collection of your cool activities.
+description: Research challenges and conferences.
 nav: true
 nav_order: 4
 display_categories: [challenge, conference]

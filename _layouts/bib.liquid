@@ -1,29 +1,28 @@
 ---
 ---
-<div class="row">
+<div class="row"{% if entry.selected == 'true' %} data-selected{% endif %}>
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
       {%- if entry.abbr -%}
-        {%- if site.data.venues[entry.abbr] -%}
-          {% assign venue_style = null %}
-          {% if site.data.venues[entry.abbr].color != blank %}
-            {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
-          {%- endif -%}
-          <abbr
-            class="badge rounded w-100"
-            {% if venue_style %}
-              {{ venue_style }}
-            {% endif -%}
-          >
-            {% if site.data.venues[entry.abbr].url %}
-              <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
-            {% else %}
-              <div>{{- entry.abbr -}}</div>
-            {% endif %}
-          </abbr>
-        {% else %}
-          <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
+        {% assign venue = site.data.venues[entry.abbr] %}
+        {% assign mark = venue.logo %}
+        {% if entry.abbr == 'Preprint' %}
+          {% if entry.arxiv or entry.html contains 'arxiv.org' %}
+            {% assign mark = 'arxiv.svg' %}
+          {% elsif entry.html contains 'techrxiv.org' %}
+            {% assign mark = 'ieee.svg' %}
+          {% elsif entry.doi contains '10.13140/RG.' %}
+            {% assign mark = 'researchgate.svg' %}
+          {% endif %}
         {% endif %}
+        {% if venue.url %}<a class="venue-link" href="{{ venue.url | escape }}">{% endif %}
+        <abbr class="venue-badge">
+          {% if mark %}
+            <img class="venue-logo" data-mark="{{ mark | split: '.' | first }}" src="{{ mark | prepend: '/assets/research/venues/' | relative_url }}" width="22" height="22" alt="">
+          {% endif %}
+          <span>{{ entry.abbr | escape }}</span>
+        </abbr>
+        {% if venue.url %}</a>{% endif %}
       {% endif %}
       {% if entry.preview %}
         {% if entry.preview contains '://' %}

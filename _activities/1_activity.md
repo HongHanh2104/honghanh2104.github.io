@@ -46,7 +46,7 @@ Our mission was to build an automated, accurate, and innovative system to classi
 Instead of treating this as a simple classification task, we reframed it as a smart search (retrieval) problem. We developed a novel framework called **Generation-Assisted Retrieval**, which cleverly combines advanced search techniques with the reasoning power of Large Language Models (LLMs). Our precess was:
 
 - Hybrid Search: We first found potential job categories based on the ad's overall meaning (semantic search). We then re-ranked these results using a precise word-by-word match on the job title, which we hypothesized was the most critical piece of information.
-- LLM-Powered Analysis: The top results were fed to two Large Language Models (LLMs). They didn't just pick a code—they also explained their reasoning and provided a confidence score, making the system highly interpretable.
+- LLM-Powered Analysis: The top results were fed to two Large Language Models (LLMs). They selected a code, explained their reasoning and provided a confidence score, making the system highly interpretable.
 - Smart Ensembling: We combined the LLMs' predictions using a custom Digit-wise Hierarchical Ensembling method, which intelligently voted on each digit of the final job code to maximize accuracy.
 
 ---
