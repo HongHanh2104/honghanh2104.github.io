@@ -5,16 +5,20 @@
     const key = "rp-view:" + (grid.id || location.pathname);
     function choose(view) {
       grid.toggleAttribute("data-list", view === "list");
-      group.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+      group.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
     }
     let view;
-    try { view = sessionStorage.getItem(key); } catch {}
+    try {
+      view = sessionStorage.getItem(key);
+    } catch {}
     choose(view === "list" ? view : "grid");
-    group.addEventListener("click", event => {
+    group.addEventListener("click", (event) => {
       const next = event.target.closest("[data-view]")?.dataset.view;
       if (!next) return;
       choose(next);
-      try { sessionStorage.setItem(key, next); } catch {}
+      try {
+        sessionStorage.setItem(key, next);
+      } catch {}
     });
     group.hidden = false;
   }
@@ -22,7 +26,9 @@
   if (!window.IntersectionObserver) return;
   const renderers = new Map();
   const visible = new Set();
-  let frame, last = 0, time = 0;
+  let frame,
+    last = 0,
+    time = 0;
   function tick(now) {
     frame = requestAnimationFrame(tick);
     if (now - last < 39) return;
@@ -37,7 +43,7 @@
       frame = requestAnimationFrame(tick);
     }
   }
-  const observer = new IntersectionObserver(entries => {
+  const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) visible.add(entry.target);
       else visible.delete(entry.target);
