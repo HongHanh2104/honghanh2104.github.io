@@ -417,4 +417,17 @@
       </div>
     {% endif %}
   </div>
+
+  {% if page.url == '/publications/' and entry.website %}
+    {% assign project_slug = entry.website | split: '/' | last %}
+    {% assign art = site.data.publication_art[project_slug] %}
+    {% if art %}
+      <a class="paper-thumb" href="{{ entry.website | escape }}" data-tone="{{ art.tone }}" aria-hidden="true" tabindex="-1">
+        <div class="rp-print">
+          <img src="{{ '/assets/research/' | relative_url }}{{ art.print }}.webp" width="960" height="720" loading="lazy" alt="">
+          <canvas data-print="{{ art.print }}" width="640" height="480"></canvas>
+        </div>
+      </a>
+    {% endif %}
+  {% endif %}
 </div>

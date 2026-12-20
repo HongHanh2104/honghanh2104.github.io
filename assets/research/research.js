@@ -24,7 +24,17 @@
   }
 
   if (!window.IntersectionObserver) return;
-  const renderers = new Map();
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const renderers = new WeakMap();
+  function prepare(canvas) {
+    if (renderers.has(canvas)) return true;
+    const render = window.researchPrint?.(canvas);
+    if (!render) return false;
+    render(0);
+    canvas.dataset.ready = "";
+    renderers.set(canvas, render);
+    return true;
+  }
   const visible = new Set();
   let frame,
     last = 0,
@@ -38,25 +48,23 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
-    if (!document.hidden && visible.size) {
+    if (!document.hidden && !reduced.matches && visible.size) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
   }
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
+      if (entry.isIntersecting && prepare(entry.target)) visible.add(entry.target);
       else visible.delete(entry.target);
     }
     sync();
   });
   for (const canvas of document.querySelectorAll("canvas[data-print]")) {
-    const render = window.researchPrint?.(canvas);
-    if (!render) continue;
-    render(0);
-    canvas.dataset.ready = "";
-    renderers.set(canvas, render);
+    // A catalogue can contain a second, hidden copy of every paper for topic browsing.
+    if (!canvas.closest(".paper-thumb")) prepare(canvas);
     observer.observe(canvas);
   }
+  reduced.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
 })();

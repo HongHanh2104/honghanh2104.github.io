@@ -1,0 +1,10 @@
+# Full project pages, keyed by the last segment of the GMD-AI publication URL.
+2027-silo: { print: silo, tone: green }
+2027-trajbind: { print: trajbind, tone: blue }
+2026-ub-smoe: { print: bank, tone: plum }
+2026-tridetect: { print: face, tone: blue }
+2025-tofu-federated-unlearning: { print: erase, tone: green }
+2025-tta-deepfake: { print: iris, tone: blue }
+2025-proactive-survey: { print: mark, tone: plum }
+2025-ranking-of-elements: { print: waves, tone: green }
+2024-dcaptcha-plusplus: { print: voice, tone: orange }

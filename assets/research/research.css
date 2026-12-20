@@ -297,3 +297,29 @@ a.rp-entry:hover {
 }
 @media (max-width: 980px) {
 }
+
+/* Repeat the project link visually without adding another keyboard stop. */
+.paper-thumb .rp-print::after {
+  content: "↗";
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  color: var(--rp-accent);
+  background: var(--rp-paper);
+  font: 500 17px/1 var(--rp-sans);
+}
+.paper-thumb:hover .rp-print::after {
+  background: var(--rp-accent);
+  color: var(--rp-paper);
+}
+@media print {
+  .paper-thumb .rp-print::after,
+  .paper-thumb canvas[data-print] {
+    display: none;
+  }
+}

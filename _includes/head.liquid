@@ -176,7 +176,7 @@
 <link rel="stylesheet" href="{{ '/assets/research/research.css' | relative_url | bust_file_cache }}">
 <link rel="stylesheet" href="{{ '/assets/research/portfolio.css' | relative_url | bust_file_cache }}">
 <script defer src="{{ '/assets/research/navigation.js' | relative_url | bust_file_cache }}"></script>
-{% if page.permalink == '/' %}
+{% if page.permalink == '/' or page.url == '/publications/' %}
   <script defer src="{{ '/assets/research/prints.js' | relative_url | bust_file_cache }}"></script>
   <script defer src="{{ '/assets/research/research.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}

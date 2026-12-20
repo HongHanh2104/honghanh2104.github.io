@@ -465,6 +465,47 @@ a.more-link {
     gap: 7px;
   }
 }
+/* Leave the venue and the citation on the same baseline as text-only entries. */
+.publications .row:has(> .paper-thumb) {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 25%;
+  align-items: start;
+}
+.publications .paper-thumb {
+  padding: 0 15px;
+  border: 0;
+  align-self: center;
+}
+@media (min-width: 741px) and (max-width: 990px) {
+  .publications .row:has(> .paper-thumb) {
+    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: 12px;
+  }
+  .publications .row:has(> .paper-thumb) .abbr + div {
+    grid-area: 1 / 2 / 3;
+  }
+  .publications .paper-thumb {
+    align-self: start;
+  }
+}
+@media (max-width: 740px) {
+  .publications .row:has(> .paper-thumb) {
+    grid-template-columns: minmax(0, 1fr) min(46%, 208px);
+    row-gap: 14px;
+  }
+  .publications .row:has(> .paper-thumb) .abbr {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: center;
+  }
+  .publications .row:has(> .paper-thumb) .abbr + div {
+    grid-column: 1 / -1;
+  }
+  .publications .paper-thumb {
+    grid-area: 1 / 2;
+  }
+}
 .publication-keywords {
   display: flex;
   flex-wrap: wrap;

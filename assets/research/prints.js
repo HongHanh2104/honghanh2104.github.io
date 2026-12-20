@@ -453,7 +453,186 @@ window.researchPrint = (canvas) => {
       ctx.restore();
     };
   }
-  return { routing, face, erase, waves, mark: () => rings(true), sequence: () => rings(false) }[canvas.dataset.print]?.();
+  // Three clients with different budgets rotate through a shared bank of experts.
+  // The dots and tile counts are illustrative, not experimental measurements.
+  function bank() {
+    const ink = "#8a195a",
+      hot = "#d42c79",
+      tint = "#fff5fa",
+      line = "#ba528b";
+    const blocks = Array.from({ length: 16 }, (_, i) => {
+      const a = i % 4,
+        b = Math.floor(i / 4);
+      return { i, x: 241 + (a - b) * 46, y: 201 + (a + b - 3) * 26 };
+    }).sort((a, b) => a.y - b.y);
+    function polygon(fill, stroke, ...points) {
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      for (const p of points.slice(1)) ctx.lineTo(...p);
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+      }
+    }
+    function chip(x, y, w, h, k) {
+      const v = w * 0.56;
+      const top = k > 0 ? [hot, "#ac2477", ink][k - 1] : tint;
+      const a = [x - w, y],
+        b = [x, y + v],
+        c = [x + w, y],
+        d = [x, y - v];
+      const a1 = [x - w, y + h],
+        b1 = [x, y + v + h],
+        c1 = [x + w, y + h];
+      polygon(k ? ink : "#eda8cd", ink, a, b, b1, a1);
+      polygon(k ? "#6b134d" : "#d982b1", ink, b, c, c1, b1);
+      polygon(top, ink, a, d, c, b);
+      ctx.beginPath();
+      for (let row = -4; row <= 4; row++)
+        for (let col = -4; col <= 4; col++) {
+          dot(x + (row - col) * w * 0.099, y + (row + col) * v * 0.099, k ? 1.1 : 0.78);
+        }
+      ctx.fillStyle = k ? "#ffdcea" : line;
+      ctx.fill();
+      ctx.strokeStyle = k ? "#f582be" : "#ffe6f3";
+      ctx.lineWidth = 0.8;
+      for (let i = 1; i < 11; i++) {
+        const u = i / 11;
+        ctx.beginPath();
+        ctx.moveTo(x - w + w * u, y + v * u + 1);
+        ctx.lineTo(x - w + w * u, y + v * u + h - 1);
+        ctx.stroke();
+      }
+      ctx.lineWidth = 1.1;
+    }
+    const nodes = [
+      [62, 81, 1, 1],
+      [413, 66, 2, -1],
+      [406, 286, 4, -1],
+    ];
+    return (t) => {
+      clean();
+      ctx.save();
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 1.1;
+      // A faint grid behind the three local devices.
+      ctx.fillStyle = "#cc659e50";
+      ctx.beginPath();
+      for (let j = 0; j < 28; j++) for (let i = 0; i < 20; i++) dot(i * 26 + 13 * (j % 2), j * 14.56, 0.85);
+      ctx.fill();
+      const step = Math.floor(t / 2.6);
+      const pulse = (1 - cos((t * tau) / 2.6)) * 0.5;
+      const active = new Map();
+      let cursor = 0;
+      for (const [x, y, n, side] of nodes) {
+        const endX = 241 - side * 56,
+          endY = y > 200 ? 235 : 153;
+        const gradient = (y > 200 ? -1 : 1) * 0.56;
+        for (let i = 0; i < n; i++) {
+          active.set(((cursor++ + step) * 7 + 1) % 16, n === 1 ? 1 : n === 2 ? 2 : 3);
+          const u = (t * 0.36 + i * 0.29 + n * 0.15) % 1;
+          const dy = (i - (n - 1) / 2) * 5;
+          const sx = x + side * 12,
+            sy = y + 9 + dy;
+          const bend = sy + Math.abs(endX - sx) * gradient;
+          ctx.strokeStyle = line;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(endX, bend);
+          ctx.lineTo(endX, endY);
+          ctx.stroke();
+          ctx.beginPath();
+          dot(sx + (endX - sx) * u, sy + (bend - sy) * u, 2.2);
+          ctx.fillStyle = ink;
+          ctx.fill();
+        }
+        // The height and the number of pips distinguish compute budgets.
+        const levels = n === 4 ? 3 : n;
+        for (let j = 0; j < levels; j++) {
+          const cy = y - j * 8;
+          polygon(j === levels - 1 ? tint : "#e498bd", ink, [x - 33, cy], [x, cy - 18], [x + 33, cy], [x, cy + 18]);
+        }
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const dx = n === 1 ? 0 : ((i % 2) - 0.5) * 14;
+          const dy = n === 4 ? (Math.floor(i / 2) - 0.5) * 10 : 0;
+          dot(x + dx, y - (levels - 1) * 8 + dy, 3.6);
+        }
+        ctx.fillStyle = [hot, "#ac2477", ink][levels - 1];
+        ctx.fill();
+      }
+      for (const { i, x, y } of blocks) {
+        const k = active.get(i);
+        const lift = k ? 12 + 16 * pulse + 3 * sin(t * 2 + i) : 0;
+        chip(x, y - lift, 41, 8 + lift, k);
+      }
+      ctx.restore();
+    };
+  }
+
+  // A shifting sampling grid passes across an iris.
+  function iris() {
+    const strands = Array.from({ length: 560 }, () => [random() * tau, random(), random()]);
+    return (t) => {
+      clean();
+      ctx.save();
+      ctx.translate(240, 180);
+      const eye = new Path2D("M-229 0 Q-15 -238 229 0 Q12 238 -229 0Z");
+      ctx.strokeStyle = "#1949bf";
+      ctx.lineWidth = 3;
+      ctx.stroke(eye);
+      ctx.clip(eye);
+      ctx.translate(25 * sin(t * 0.6), 8 * cos(t * 0.6));
+      ctx.fillStyle = "#1949bf";
+      ctx.beginPath();
+      dot(0, 0, 53 + 3 * sin(t));
+      ctx.fill();
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      for (const [a, k, j] of strands) {
+        const b = a + 0.05 * sin(t + a * 4),
+          r = 45 + k * 35;
+        ctx.moveTo(r * cos(b), r * sin(b));
+        ctx.lineTo((120 - j * 43) * cos(b + 0.12 * k), (120 - j * 43) * sin(b + 0.12 * k));
+      }
+      ctx.stroke();
+      ctx.beginPath();
+      dot(0, 0, 116);
+      ctx.stroke();
+      ctx.fillStyle = "#e2ebff";
+      ctx.beginPath();
+      dot(-21, -26, 12);
+      ctx.fill();
+      ctx.restore();
+      const scan = 240 + 205 * sin(0.68 * t);
+      ctx.fillStyle = "#1949bf";
+      for (let x = 0; x < 480; x += 6)
+        for (let y = 0; y < 360; y += 6) {
+          const k = exp(-(((x - scan) / 46) ** 2)) * (0.2 + 0.8 * Math.abs(sin(y * 0.01 + x * 0.02)));
+          if (k > 0.03) ctx.fillRect(x, y, 4 * k, 4 * k);
+        }
+    };
+  }
+  // Paired speech envelopes sampled on an evenly spaced lattice.
+  function voice() {
+    return (t) => {
+      clean();
+      for (let i = 0; i < 98; i++) {
+        const x = i * 5,
+          u = i / 97;
+        const amp = 18 + 126 * (0.5 + 0.5 * sin(15 * u - 1.2 * t)) * (0.74 + 0.26 * cos(148 * u + 3 * t));
+        ctx.fillStyle = i % 2 ? "#dc4100" : "#ff7715";
+        ctx.fillRect(x, 180 - amp, 3, amp - 4);
+        for (let j = 0; j < amp * 0.86; j += 5) ctx.fillRect(x, 185 + j, 3, 3);
+      }
+    };
+  }
+  return { bank, iris, voice, routing, face, erase, waves, mark: () => rings(true), sequence: () => rings(false) }[canvas.dataset.print]?.();
 };
 
 // Three decorative prints for the index. The paper pages present the measurements.
@@ -600,7 +779,8 @@ window.researchPrint = (canvas) => {
     const name = canvas.dataset.print;
     if (!["pace", "trajbind", "silo"].includes(name)) return other(canvas);
     const ctx = canvas.getContext("2d");
-    ctx.scale(2, 2);
+    if (!ctx) return;
+    ctx.setTransform(canvas.width / 480, 0, 0, canvas.height / 360, 0, 0);
     let renderer = { pace: threads, silo: waves }[name];
     if (!renderer) {
       canvas.style.visibility = "hidden";
