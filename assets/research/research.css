@@ -237,13 +237,11 @@ a.rp-entry:hover {
   outline: 3px solid var(--rp-accent);
   outline-offset: 4px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .rp-title::after {
-    transition: transform 0.25s;
-  }
-  .rp-entry:hover .rp-title::after {
-    transform: translate(3px, -3px);
-  }
+.rp-title::after {
+  transition: transform 0.25s;
+}
+.rp-entry:hover .rp-title::after {
+  transform: translate(3px, -3px);
 }
 @media (min-width: 781px) {
   .rp-grid[data-list] {
