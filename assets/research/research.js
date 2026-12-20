@@ -24,7 +24,6 @@
   }
 
   if (!window.IntersectionObserver) return;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const renderers = new WeakMap();
   function prepare(canvas) {
     if (renderers.has(canvas)) return true;
@@ -48,7 +47,7 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
-    if (!document.hidden && !reduced.matches && visible.size) {
+    if (!document.hidden && visible.size) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
@@ -65,6 +64,5 @@
     if (!canvas.closest(".paper-thumb")) prepare(canvas);
     observer.observe(canvas);
   }
-  reduced.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
 })();
