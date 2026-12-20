@@ -92,7 +92,7 @@ npm install
 - Math rendering (MathJax)
 - Code syntax highlighting
 - Social media integration
-- Google Scholar/ORCID integration
+- Google Scholar and ORCID profile links
 - Search functionality
 - Related posts
 - RSS feed generation
