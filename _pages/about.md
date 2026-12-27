@@ -50,12 +50,12 @@ featured:
     summary: Can one watermarking method work across diffusion models without retraining them?
 ---
 
-I’m a PhD student at [University College Dublin (UCD)](https://www.ucd.ie/), under the supervision of [Assoc. Prof. Nhien-An Le-Khac](https://people.ucd.ie/an.lekhac), who is a supportive supervisor and outstanding scientist. I received a full scholarship for my four-year PhD program from [SFI Centre for Research Training in Machine Learning](https://www.ml-labs.ie/). I’m also a member of [UCD Artificial Intelligence Solution for Cyber Security, Digital Forensics and Smart Systems (ASEADOS) Lab](https://aseados.ucd.ie/), which is a research group focusing on AI security, cybersecurity, and digital forensics.
+I’m a PhD researcher at [University College Dublin (UCD)](https://www.ucd.ie/), supervised by [Assoc. Prof. Nhien-An Le-Khac](https://people.ucd.ie/an.lekhac).
 
-My PhD research focuses on **safety evaluation and provenance for generative and multimodal AI**. An image may be resized and compressed several times before anyone checks where it came from. I test whether those changes fool a detector or make a watermark unreadable. For synthetic speech, I study how well detectors recognize voices from generators they’ve never encountered.
+My research focuses on **safety evaluation and provenance for generative and multimodal AI**. I investigate how reliably we can detect AI-generated images and speech, trace their origins through watermarking, and assess the robustness of these methods under real-world conditions.
 
-My broader interests in AI investigation and security include federated and adaptive learning, generative modelling, and biometric template protection.
+My broader research interests include AI investigation and security, federated learning, adaptive learning, generative modelling, and biometric template protection.
 
-### Past Study
+### Education
 
-I received my B.Sc. degree in Computer Science from the Honors Program of the [Department of Information Technology, University of Science, Vietnam National University, Ho Chi Minh City](https://www.fit.hcmus.edu.vn/) in 2020. I was a member of the Decentralized Applied Cryptography Lab (DAC-lab@FIT), advised by [Assoc. Prof. Dinh Thuc Nguyen](https://www.fit.hcmus.edu.vn/~ndthuc/). During the time in this lab, I worked on projects related to voice-based biometric template protection.
+I earned my B.Sc. in Computer Science in 2020 through the Honors Program at the [University of Science, Vietnam National University, Ho Chi Minh City](https://www.fit.hcmus.edu.vn/). Under the supervision of [Assoc. Prof. Dinh Thuc Nguyen](https://www.fit.hcmus.edu.vn/~ndthuc/), I worked on voice-based biometric template protection.
