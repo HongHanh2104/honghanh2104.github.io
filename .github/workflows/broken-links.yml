@@ -69,6 +69,38 @@ jobs:
         run: |
           sed -En 's/^[[:space:]]*website[[:space:]]*=[[:space:]]*[{"](https?:\/\/[^}"]+)[}"].*/\1/p' _bibliography/*.bib > "$RUNNER_TEMP/project-websites.txt"
           test -s "$RUNNER_TEMP/project-websites.txt"
+      - name: Verify Springer references during a 503 outage
+        shell: bash
+        run: |
+          set -euo pipefail
+          config="$RUNNER_TEMP/springer.toml"
+          echo 'remap = [' > "$config"
+          logo=https://link.springer.com/oscar-static/images/logo-springer-white-960529c121.svg
+          for url in "$logo" \
+            https://doi.org/10.1007/978-3-032-22545-0 \
+            https://doi.org/10.1007/978-3-032-37274-1 \
+            https://doi.org/10.1007/978-3-032-37274-1_4; do
+            grep -Fq "($url)" _data/venue-logos.md _news/*.md || continue
+            response=$(curl -sSL --proto '=https' --max-time 25 --retry 2 -o /dev/null \
+              -w '%{http_code} %{url_effective}' "$url")
+            case "$response" in
+              2??\ *) continue ;; # Let Lychee check healthy destinations as usual.
+              "503 https://link.springer.com/"*) ;;
+              *) echo "::error::Failed to verify $url ($response)"; exit 1 ;;
+            esac
+            if [[ "$url" == "$logo" ]]; then
+              asset=assets/research/venues/springer.svg
+              echo "12c86ed07629a7ca6fa11f2cdc3e62b51d04e772e72c7a3c403345558e1b41c6  $asset" | sha256sum -c -
+              target="file://$GITHUB_WORKSPACE/$asset"
+            else
+              doi=${url#https://doi.org/}
+              target="https://api.crossref.org/works/$doi"
+              curl -fsSL --max-time 25 --retry 2 "$target" | jq -e --arg doi "$doi" '.message.DOI == $doi'
+            fi
+            echo "::warning::Springer returned 503 for $url. Verified fallback $target"
+            printf "  '^%s$ %s',\n" "${url//./[.]}" "$target" >> "$config"
+          done
+          echo ']' >> "$config"
       - name: Check source links
         uses: lycheeverse/lychee-action@v2.9.0
         with:
@@ -76,5 +108,6 @@ jobs:
           fail: true
           failIfEmpty: true
           args: >-
-            --config .github/links.toml --root-dir "${{ github.workspace }}"
+            --config .github/links.toml --config "${{ runner.temp }}/springer.toml"
+            --root-dir "${{ github.workspace }}"
             --no-progress './**/*.md' './**/*.html' "${{ runner.temp }}/project-websites.txt"
